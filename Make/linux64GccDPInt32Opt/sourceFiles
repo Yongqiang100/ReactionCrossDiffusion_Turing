@@ -1,0 +1,4 @@
+SOURCE = \
+reactionDiffusionFoam.C \
+
+# sources

@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: The Open Source CFD Toolbox           |
+| \\      /  F ield         | Version:  v2212                                 |
+|  \\    /   O peration     | Website:  www.OpenFOAM.com                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant/polyMesh";
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+convertToMeters 1;
+
+vertices
+(
+    (0 0 0) // 0
+    (1 0 0) // 1
+    (1 1 0) // 2
+    (0 1 0) // 3
+    (0 0 0.01) // 4 (Thin in Z for 2D pattern)
+    (1 0 0.01) // 5
+    (1 1 0.01) // 6
+    (0 1 0.01) // 7
+);
+
+blocks
+(
+    // Create a single block, 1m x 1m x 0.01m, with 100x100 cells
+    hex (0 1 2 3 4 5 6 7) (100 100 1) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+patches
+(
+    // All side walls set to zeroGradient for no-flux boundaries
+    wall walls
+    (
+        (0 1 5 4) // Bottom
+        (3 2 6 7) // Top
+        (0 3 7 4) // Left
+        (1 2 6 5) // Right
+    )
+    // Front and back faces are 'empty' for 2D simulation
+    empty frontAndBack
+    (
+        (0 1 2 3) // Front (z=0)
+        (4 7 6 5) // Back (z=0.01)
+    )
+);
+
+// ************************************************************************* //

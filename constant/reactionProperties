@@ -1,0 +1,23 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: The Open Source CFD Toolbox           |
+| \\      /  F ield         | Version:  v2412                                 |
+|  \\    /   O peration     | Website:  www.OpenFOAM.com                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      reactionProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Schnakenberg model rate constants (dimensionless)
+// For a=0.1, b=0.9, steady state is CA_eq = 1.0, CB_eq = 0.9
+
+a               dimensionedScalar   [0 0 0 0 0 0 0] 0.1; // CORRECTED SYNTAX
+b               dimensionedScalar   [0 0 0 0 0 0 0] 0.9; // CORRECTED SYNTAX
+
+// ************************************************************************* //

@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: The Open Source CFD Toolbox           |
+| \\      /  F ield         | Version:  v2212                                 |
+|  \\    /   O peration     | Website:  www.OpenFOAM.com                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler; // First-order implicit Euler time integration
+}
+
+gradSchemes
+{
+    default         Gauss linear; // Second-order accurate gradient scheme
+}
+
+divSchemes
+{
+    default         none; // No divergence terms other than laplacian.
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected; // Second-order accurate Laplacian with non-orthogonality correction
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected; // Non-orthogonality correction for surface normal gradients
+}
+
+// ************************************************************************* //

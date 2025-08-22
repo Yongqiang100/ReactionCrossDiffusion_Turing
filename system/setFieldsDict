@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: The Open Source CFD Toolbox           |
+| \\      /  F ield         | Version:  v2412                                 |
+|  \\    /   O peration     | Website:  www.OpenFOAM.com                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Default values applied to all cells in the mesh
+// (This sets the homogeneous steady state before perturbations)
+defaultFieldValues
+(
+    //volScalarFieldValue CA 1.0 // Homogeneous steady state for CA
+    volScalarFieldValue CB 0.9 // Homogeneous steady state for CB
+);
+
+// Regions where field values are explicitly set
+regions
+(
+    // Apply a small perturbation to a tiny square region in the center.
+    // This deviation from the homogeneous steady state helps to seed the pattern.
+    // The box coordinates (0.49 0.49 0) to (0.51 0.51 0.01) define a 0.02x0.02x0.01m box.
+    boxToCell
+    {
+        box (0.49 0.49 0) (0.51 0.51 0.01); // Defines the perturbation region
+        fieldValues
+        (
+            // Perturb CA slightly higher and CB slightly lower
+            //volScalarFieldValue CA 1.01 // CA_eq + small_deviation
+            volScalarFieldValue CB 0.89 // CB_eq - small_deviation
+        );
+    }
+);
+
+// ************************************************************************* //

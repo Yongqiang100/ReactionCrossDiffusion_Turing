@@ -1,0 +1,25 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 | OpenFOAM: The Open Source CFD Toolbox           |
+| \\      /  F ield         | Version:  v2212                                 |
+|  \\    /   O peration     | Website:  www.OpenFOAM.com                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Self-diffusion coefficients (dimensionless, proportional to m^2/s in a scaled system)
+// DAA for Activator (CA) - slower
+DAA             DAA [0 2 -1 0 0 0 0]     1e-5;
+// DBB for Inhibitor (CB) - faster
+DBB             DBB [0 2 -1 0 0 0 0] 1e-3;
+
+// Cross-diffusion coefficients (set to zero for classic Schnakenberg example)
+DAB             DAB [0 2 -1 0 0 0 0]  0;
+DBA             DBA [0 2 -1 0 0 0 0] 0;

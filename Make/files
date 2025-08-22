@@ -1,0 +1,2 @@
+reactionDiffusionFoam.C
+EXE = ./reactionDiffusionFoam
